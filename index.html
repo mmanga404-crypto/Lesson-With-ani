@@ -1,0 +1,677 @@
+Here is an HTML document that creates an interactive biology lesson with an animated video and matching quiz about specialized animal and plant cells.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Specialized Cells Lesson | Biology New Syllabus | Tanzania</title>
+    <!-- Google Fonts & Font Awesome for modern icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f3e8 0%, #c8e6df 100%);
+            font-family: 'Inter', sans-serif;
+            color: #1e2a2e;
+            padding: 1.5rem;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px rgba(0, 20, 0, 0.2);
+            overflow: hidden;
+            backdrop-filter: blur(1px);
+        }
+
+        /* header section */
+        .header {
+            background: #1b4d2e;
+            color: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .header h1 i {
+            margin-right: 12px;
+            color: #ffd966;
+        }
+
+        .teacher-badge {
+            background: #2c6e49;
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            margin-top: 0.8rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .teacher-badge i {
+            margin-right: 8px;
+        }
+
+        /* ANIMATION VIDEO SECTION (dynamic moving cell showcase) */
+        .animation-video {
+            background: #0f2c1f;
+            margin: 1.5rem 1.5rem 0 1.5rem;
+            border-radius: 2rem;
+            padding: 1rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,200,0.3);
+        }
+
+        .video-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #b1e6c6;
+            font-weight: 600;
+            margin-bottom: 12px;
+            padding-left: 10px;
+        }
+
+        .video-label i {
+            font-size: 1.5rem;
+            color: #ffb347;
+        }
+
+        .animated-cell-show {
+            background: #071a10;
+            border-radius: 1.5rem;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.4), 0 5px 12px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .cell-carousel {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            animation: floatCells 12s infinite ease-in-out;
+        }
+
+        .cell-card-animation {
+            background: rgba(255, 240, 170, 0.15);
+            backdrop-filter: blur(4px);
+            border-radius: 60px;
+            padding: 0.7rem 1.3rem;
+            border-left: 3px solid #ffd966;
+            border-right: 3px solid #7fcb9c;
+            color: #f9f3cf;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .cell-card-animation i {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 2px 2px black);
+        }
+
+        @keyframes floatCells {
+            0% { transform: translateY(0px); opacity: 0.9; }
+            50% { transform: translateY(-6px); opacity: 1; }
+            100% { transform: translateY(0px); opacity: 0.9; }
+        }
+
+        .rolling-text {
+            margin-top: 18px;
+            font-size: 1.1rem;
+            background: #00000066;
+            display: inline-block;
+            padding: 0.5rem 1.4rem;
+            border-radius: 60px;
+            color: #f3ffcf;
+            font-weight: 500;
+        }
+
+        .rolling-text span {
+            color: #ffdd88;
+            font-weight: bold;
+        }
+
+        /* lesson content grid */
+        .lesson-grid {
+            padding: 1.8rem 2rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            border-left: 8px solid #2e7d64;
+            padding-left: 18px;
+            margin-bottom: 1.5rem;
+            color: #1c4e3a;
+        }
+
+        .cells-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.4rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .cell-card {
+            background: white;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.2s;
+            border: 1px solid #ceeedb;
+        }
+
+        .cell-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+            border-color: #7bc49b;
+        }
+
+        .cell-icon {
+            font-size: 2.3rem;
+            background: #eafaf1;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            margin-bottom: 12px;
+            color: #2c7840;
+        }
+
+        .cell-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1c4e2d;
+        }
+
+        .cell-card p {
+            color: #2d4a3b;
+            line-height: 1.45;
+            font-size: 0.95rem;
+        }
+
+        /* Matching Quiz Area */
+        .quiz-area {
+            background: #fef9e6;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+        }
+
+        .quiz-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            color: #b65f22;
+        }
+
+        .match-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+            margin: 1rem 0 1.5rem 0;
+        }
+
+        .match-column {
+            flex: 1;
+            min-width: 250px;
+            background: #fffaf0;
+            border-radius: 1.4rem;
+            padding: 0.8rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .match-column h4 {
+            font-size: 1.3rem;
+            border-bottom: 2px dashed #c7a56b;
+            display: inline-block;
+            margin-bottom: 1rem;
+            padding: 0 0.3rem;
+        }
+
+        .cell-item, .desc-item {
+            background: white;
+            margin: 0.7rem 0;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            border: 1px solid #e2dccd;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        .cell-item i, .desc-item i {
+            font-size: 1.2rem;
+            color: #4f9a6e;
+            width: 28px;
+        }
+
+        .cell-item.selected, .desc-item.selected {
+            background: #ffe6b3;
+            border: 2px solid #e6a017;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            transform: scale(1.01);
+        }
+
+        .cell-item.matched, .desc-item.matched {
+            background: #c8e6d9;
+            border-color: #2b8356;
+            text-decoration: line-through;
+            opacity: 0.7;
+            cursor: default;
+            pointer-events: none;
+            filter: grayscale(0.1);
+        }
+
+        .match-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            gap: 15px;
+        }
+
+        .score-box {
+            background: #2c5e3f;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .message-area {
+            background: #e9ecef;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-weight: 500;
+        }
+
+        button {
+            background: #f4a261;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: #2d2b1f;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        button i {
+            margin-right: 6px;
+        }
+
+        button:hover {
+            background: #e76f51;
+            color: white;
+            transform: scale(0.97);
+        }
+
+        .reset-btn {
+            background: #426b54;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem 0 1.5rem;
+            font-size: 0.8rem;
+            color: #4c6b5c;
+            border-top: 1px solid #cbdcd2;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 780px) {
+            body { padding: 0.8rem; }
+            .match-container { flex-direction: column; }
+            .cell-card-animation { font-size: 0.8rem; padding: 0.4rem 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-microscope"></i> Specialized Cells · Animal & Plant</h1>
+        <div class="teacher-badge"><i class="fas fa-chalkboard-teacher"></i> Mmanga · Pwani Mchangani Secondary School · Tanzania (New Syllabus)</div>
+        <div class="teacher-badge" style="background:#3e805b;"><i class="fas fa-leaf"></i> Biology Form 3 & 4 : Cell Specialization</div>
+    </div>
+
+    <!-- ANIMATION VIDEO SECTION (dynamic motion) -->
+    <div class="animation-video">
+        <div class="video-label"><i class="fas fa-play-circle"></i> <span>🎬 Animated Exploration: Specialized Cells in Action</span></div>
+        <div class="animated-cell-show">
+            <div class="cell-carousel" id="animationCarousel">
+                <!-- dynamically injected via JS for rotation but hardcode also for resilience -->
+                <div class="cell-card-animation"><i class="fas fa-swimmer"></i> Sperm Cell</div>
+                <div class="cell-card-animation"><i class="fas fa-shield-virus"></i> White Blood Cell</div>
+                <div class="cell-card-animation"><i class="fas fa-tint"></i> Red Blood Cell</div>
+                <div class="cell-card-animation"><i class="fas fa-tree"></i> Xylem Vessel</div>
+                <div class="cell-card-animation"><i class="fas fa-door-open"></i> Guard Cell</div>
+                <div class="cell-card-animation"><i class="fas fa-seedling"></i> Root Hair Cell</div>
+                <div class="cell-card-animation"><i class="fas fa-sun"></i> Chloroplast Cell</div>
+            </div>
+            <div class="rolling-text" id="rollingMsg"><i class="fas fa-video"></i> <span>⚡ specialized structure & function ⚡</span></div>
+        </div>
+    </div>
+
+    <!-- LESSON CONTENT: descriptions & key adaptations -->
+    <div class="lesson-grid">
+        <div class="section-title"><i class="fas fa-dna"></i> Specialized Cells: Structure & Adaptation</div>
+        <div class="cells-showcase">
+            <div class="cell-card"><div class="cell-icon"><i class="fas fa-fish"></i></div><h3>Sperm Cell</h3><p>Male gamete with flagellum (tail) for swimming. Contains many mitochondria to provide energy for reaching the egg. Acrosome with enzymes to penetrate ovum.</p></div>
+            <div class="cell-card"><div class="cell-icon"><i class="fas fa-shield-alt"></i></div><h3>White Blood Cell</h3><p>Defense against pathogens. Irregular shape to squeeze through capillaries. Engulfs invaders (phagocytosis) and produces antibodies. Large nucleus.</p></div>
+            <div class="cell-card"><div class="cell-icon"><i class="fas fa-erythrocyte"></i></div><h3>Red Blood Cell</h3><p>Biconcave disc shape increases surface area for oxygen transport. Contains hemoglobin, no nucleus to pack more hemoglobin. Transports O₂ & CO₂.</p></div>
+            <div class="cell-card"><div class="cell-icon"><i class="fas fa-arrow-up"></i></div><h3>Xylem Vessel</h3><p>Dead hollow tube with lignified walls. Transports water and minerals from roots to leaves. Provides mechanical support. No cell contents.</p></div>
+            <div class="cell-card"><div class="cell-icon"><i class="fas fa-leaf"></i></div><h3>Guard Cell</h3><p>Bean-shaped cells surrounding stomata. Contain chloroplasts. Change shape to open/close stoma for gas exchange and water regulation.</p></div>
+            <div class="cell-card"><div class="cell-icon"><i class="fas fa-water"></i></div><h3>Root Hair Cell</h3><p>Long, thin outgrowth increases surface area for water and mineral absorption. Large vacuole, thin wall. No chloroplasts.</p></div>
+            <div class="cell-card"><div class="cell-icon"><i class="fas fa-solar-panel"></i></div><h3>Chloroplast-rich Cell</h3><p>(Palisade mesophyll) packed with chloroplasts for maximum photosynthesis. Tall columnar shape, located near leaf surface. Absorbs light energy.</p></div>
+        </div>
+    </div>
+
+    <!-- MATCHING QUIZ SECTION (interactive match pairs) -->
+    <div class="quiz-area">
+        <div class="quiz-title"><i class="fas fa-puzzle-piece"></i> 🧪 Matching Quiz: Match Cell → Function/Description</div>
+        <p style="margin-bottom: 10px;"><i class="fas fa-hand-pointer"></i> <strong>How to play:</strong> Click on a <strong>cell name</strong> (left) and then click on a <strong>description</strong> (right). If they match correctly, the pair is locked! Complete all 7 matches.</p>
+        <div class="match-container" id="matchContainer">
+            <!-- left column: cells -->
+            <div class="match-column">
+                <h4><i class="fas fa-microscope"></i> Specialized Cells</h4>
+                <div id="cellsList"></div>
+            </div>
+            <!-- right column: descriptions shuffled -->
+            <div class="match-column">
+                <h4><i class="fas fa-quote-right"></i> Functions / Adaptations</h4>
+                <div id="descriptionsList"></div>
+            </div>
+        </div>
+        <div class="match-status">
+            <div class="score-box"><i class="fas fa-star-of-life"></i> SCORE: <span id="scoreValue">0</span> / <span id="totalPairs">7</span></div>
+            <div class="message-area" id="quizMessage"><i class="fas fa-info-circle"></i> Click a cell, then a description</div>
+            <button id="resetQuizBtn" class="reset-btn"><i class="fas fa-arrows-rotate"></i> Shuffle & Reset Quiz</button>
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-chalkboard"></i> Based on Tanzania Biology New Syllabus | Specialized Tissues & Cells | Pwani Mchangani Secondary
+    </footer>
+</div>
+
+<script>
+    // ----- DATA: cell names and correct descriptions (matching pairs)
+    const cellsData = [
+        { name: "Sperm Cell", icon: "fas fa-swimmer", correctDesc: "Male gamete with flagellum for swimming; many mitochondria for energy." },
+        { name: "White Blood Cell", icon: "fas fa-shield-virus", correctDesc: "Defends body against infections; phagocytosis & antibody production." },
+        { name: "Red Blood Cell", icon: "fas fa-tint", correctDesc: "Biconcave, no nucleus; contains hemoglobin to transport oxygen." },
+        { name: "Xylem Vessel", icon: "fas fa-tree", correctDesc: "Transports water & minerals; dead cells with lignified walls." },
+        { name: "Guard Cell", icon: "fas fa-door-open", correctDesc: "Bean-shaped, controls stomatal opening/closing for gas exchange." },
+        { name: "Root Hair Cell", icon: "fas fa-seedling", correctDesc: "Long extension for absorbing water & minerals; large vacuole." },
+        { name: "Chloroplast-rich Cell", icon: "fas fa-sun", correctDesc: "Contains many chloroplasts; site of photosynthesis in leaves." }
+    ];
+
+    // total number of pairs
+    const totalPairs = cellsData.length;
+    document.getElementById("totalPairs").innerText = totalPairs;
+
+    // store current descriptions (shuffled)
+    let currentDescriptions = [];
+    // state: matched flags for cells & descriptions indices
+    let matchedCells = new Array(totalPairs).fill(false);
+    let matchedDescs = new Array(totalPairs).fill(false);
+    // selected index (left side cell index or right desc index)
+    let selectedCellIndex = null;   // from left (cell)
+    let selectedDescIndex = null;    // from right (description position)
+
+    let score = 0;
+
+    // references to DOM elements
+    const cellsListDiv = document.getElementById("cellsList");
+    const descListDiv = document.getElementById("descriptionsList");
+    const scoreSpan = document.getElementById("scoreValue");
+    const quizMessageDiv = document.getElementById("quizMessage");
+
+    // Utility: shuffle array (Fisher-Yates)
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    // Build shuffled description list with original mapping to correct cell id
+    // each description item will store: text (correctDesc) and originalCellID (index)
+    function buildShuffledDescriptions() {
+        let descArray = [];
+        for (let i = 0; i < cellsData.length; i++) {
+            descArray.push({
+                text: cellsData[i].correctDesc,
+                originalIndex: i   // which cell this description belongs to
+            });
+        }
+        return shuffleArray([...descArray]);
+    }
+
+    // render left cells column + right descriptions column based on current state
+    function renderQuiz() {
+        // render left cells
+        cellsListDiv.innerHTML = "";
+        for (let i = 0; i < cellsData.length; i++) {
+            const cell = cellsData[i];
+            const isMatched = matchedCells[i];
+            const cellDiv = document.createElement("div");
+            cellDiv.className = "cell-item";
+            if (isMatched) cellDiv.classList.add("matched");
+            if (selectedCellIndex === i && !isMatched) cellDiv.classList.add("selected");
+            cellDiv.innerHTML = `<i class="${cell.icon}"></i> <span>${cell.name}</span>`;
+            if (!isMatched) {
+                cellDiv.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    handleCellClick(i);
+                });
+            }
+            cellsListDiv.appendChild(cellDiv);
+        }
+
+        // render right descriptions (based on currentDescriptions array)
+        descListDiv.innerHTML = "";
+        for (let j = 0; j < currentDescriptions.length; j++) {
+            const descItem = currentDescriptions[j];
+            const originalId = descItem.originalIndex;
+            const isMatched = matchedDescs[j];
+            const descDiv = document.createElement("div");
+            descDiv.className = "desc-item";
+            if (isMatched) descDiv.classList.add("matched");
+            if (selectedDescIndex === j && !isMatched) descDiv.classList.add("selected");
+            descDiv.innerHTML = `<i class="fas fa-comment-dots"></i> <span>${descItem.text}</span>`;
+            if (!isMatched) {
+                descDiv.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    handleDescClick(j);
+                });
+            }
+            descListDiv.appendChild(descDiv);
+        }
+        // update score display
+        scoreSpan.innerText = score;
+        if(score === totalPairs) {
+            quizMessageDiv.innerHTML = "<i class='fas fa-trophy'></i> 🎉 Perfect! You mastered specialized cells! 🎉";
+        } else {
+            // no forced change
+        }
+    }
+
+    // handle left cell click
+    function handleCellClick(cellIdx) {
+        if (matchedCells[cellIdx]) {
+            quizMessageDiv.innerHTML = "<i class='fas fa-ban'></i> This cell is already matched!";
+            return;
+        }
+        // clear any right selected highlight, keep left selection
+        if (selectedDescIndex !== null) {
+            // if we had a description selected, clear it
+            selectedDescIndex = null;
+        }
+        // if same cell already selected, deselect it
+        if (selectedCellIndex === cellIdx) {
+            selectedCellIndex = null;
+            quizMessageDiv.innerHTML = "<i class='fas fa-arrow-pointer'></i> Selection cleared. Choose a cell.";
+        } else {
+            selectedCellIndex = cellIdx;
+            quizMessageDiv.innerHTML = `<i class='fas fa-check-circle'></i> Selected: ${cellsData[cellIdx].name}. Now click a matching description.`;
+        }
+        renderQuiz();
+    }
+
+    // handle right description click
+    function handleDescClick(descIdx) {
+        if (matchedDescs[descIdx]) {
+            quizMessageDiv.innerHTML = "<i class='fas fa-ban'></i> This description is already matched!";
+            return;
+        }
+        // if no cell selected, just select description
+        if (selectedCellIndex === null) {
+            // clear any previous selected desc? select new desc
+            if (selectedDescIndex === descIdx) {
+                selectedDescIndex = null;
+                quizMessageDiv.innerHTML = "<i class='fas fa-arrow-pointer'></i> Description selection cleared.";
+            } else {
+                selectedDescIndex = descIdx;
+                quizMessageDiv.innerHTML = `<i class='fas fa-info-circle'></i> Selected description. Now click a matching cell.`;
+            }
+            renderQuiz();
+            return;
+        }
+
+        // we have a selected cell AND a selected description -> attempt match
+        const cellIdx = selectedCellIndex;
+        const descObj = currentDescriptions[descIdx];
+        const correctOriginalCellForDesc = descObj.originalIndex;
+
+        // check if the selected cell matches the correct description mapping
+        if (cellIdx === correctOriginalCellForDesc) {
+            // CORRECT MATCH!
+            if (!matchedCells[cellIdx] && !matchedDescs[descIdx]) {
+                // mark both as matched
+                matchedCells[cellIdx] = true;
+                matchedDescs[descIdx] = true;
+                score++;
+                quizMessageDiv.innerHTML = `<i class='fas fa-check-circle' style='color:green'></i> ✅ Correct! ${cellsData[cellIdx].name} matched successfully!`;
+                // clear selections
+                selectedCellIndex = null;
+                selectedDescIndex = null;
+                renderQuiz();
+                if(score === totalPairs) {
+                    quizMessageDiv.innerHTML = "<i class='fas fa-crown'></i> 🎉 CONGRATULATIONS! Perfect score! You know specialized cells! 🎉";
+                }
+            } else {
+                // already matched maybe edge
+                quizMessageDiv.innerHTML = "<i class='fas fa-exclamation-triangle'></i> Already matched pair! Try another.";
+                selectedCellIndex = null;
+                selectedDescIndex = null;
+                renderQuiz();
+            }
+        } else {
+            // wrong match
+            quizMessageDiv.innerHTML = `<i class='fas fa-times-circle' style='color:#c0392b'></i> ❌ Incorrect match! "${cellsData[cellIdx].name}" does NOT match this description. Try again!`;
+            // clear selection only, don't penalize score
+            selectedCellIndex = null;
+            selectedDescIndex = null;
+            renderQuiz();
+        }
+    }
+
+    // reset quiz fully: clear matches, reshuffle descriptions, reset scores & selections
+    function resetAndShuffle() {
+        // reset all matched flags
+        matchedCells = new Array(totalPairs).fill(false);
+        matchedDescs = new Array(totalPairs).fill(false);
+        score = 0;
+        selectedCellIndex = null;
+        selectedDescIndex = null;
+        // build new shuffled descriptions
+        currentDescriptions = buildShuffledDescriptions();
+        renderQuiz();
+        quizMessageDiv.innerHTML = "<i class='fas fa-arrows-spin'></i> Quiz reset! New order of descriptions. Match all 7 pairs!";
+        scoreSpan.innerText = "0";
+    }
+
+    // initialize quiz and inject animation video dynamic message (extra moving text)
+    function init() {
+        // initial shuffle
+        currentDescriptions = buildShuffledDescriptions();
+        renderQuiz();
+
+        // add reset button event
+        const resetBtn = document.getElementById("resetQuizBtn");
+        resetBtn.addEventListener("click", resetAndShuffle);
+
+        // Bonus: dynamic rolling text for animation video (changing every 3 sec)
+        const rollingSpan = document.getElementById("rollingMsg")?.querySelector("span");
+        const messages = [
+            "🔬 Sperm: flagellum + mitochondria", "🛡️ WBC: phagocytosis & immunity",
+            "🩸 RBC: biconcave & hemoglobin", "💧 Xylem: lignified water transport",
+            "🌿 Guard cells: stomatal control", "🌾 Root hair: absorption surface area",
+            "☀️ Chloroplast cell: photosynthesis engine", "🧬 Specialization = efficiency!"
+        ];
+        let msgIndex = 0;
+        setInterval(() => {
+            if(rollingSpan) {
+                rollingSpan.innerHTML = messages[msgIndex % messages.length];
+                msgIndex++;
+            }
+        }, 2800);
+
+        // also animate carousel icons subtle wiggle
+        const carousel = document.getElementById("animationCarousel");
+        if(carousel){
+            setInterval(() => {
+                carousel.style.animation = "none";
+                setTimeout(() => { carousel.style.animation = "floatCells 12s infinite ease-in-out"; }, 10);
+            }, 6000);
+        }
+    }
+
+    init();
+</script>
+</body>
+</html>
+```
